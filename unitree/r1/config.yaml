@@ -37,6 +37,12 @@ plugins:
     enabled: true
   camera:
     enabled: true
+  vision_capture:
+    enabled: true
+    camera: main  # main, left, right, or external (RGB only); also selectable on the card.
+    output_dir: /opt/phanthy-motus/data/vision_capture
+    fps: 15
+    max_duration_s: 30
   ext_mic:
     enabled: true
   ext_camera:

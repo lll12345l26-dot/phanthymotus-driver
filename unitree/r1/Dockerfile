@@ -30,6 +30,7 @@ RUN apt-get -o Acquire::AllowInsecureRepositories=true update && \
 
 RUN apt-get -o Acquire::AllowInsecureRepositories=true update && \
     apt-get install -y --no-install-recommends --allow-unauthenticated \
+        ffmpeg \
         v4l-utils && \
     rm -rf /var/lib/apt/lists/*
 
@@ -68,6 +69,7 @@ COPY device.py /work/device.py
 COPY camera_specs.py /work/camera_specs.py
 COPY rpc_proxy.py /work/rpc_proxy.py
 COPY ext_devices.py /work/ext_devices.py
+COPY vision_capture.py /work/vision_capture.py
 COPY loco_servo.py /work/loco_servo.py
 COPY config.yaml /work/config.yaml
 COPY deploy/     /deploy/
